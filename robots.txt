@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jatinchoudhary-07.github.io/sitemap.xml

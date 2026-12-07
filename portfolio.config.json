@@ -1,0 +1,75 @@
+{
+  "identity": {
+    "name": "Jatin Choudhary",
+    "roleTitle": "Software Developer and UI/UX Designer",
+    "domain": "jatinchoudhary-07.github.io",
+    "location": "Indore, India",
+    "timezone": "Asia/Kolkata"
+  },
+  "about": {
+    "headline": "Constraint solvers, campus tools, and the interfaces around them.",
+    "intro": "Second year computer science student, working towards backend engineering.",
+    "bio": [
+      "I'm in my second year of a computer science degree, and most of what I know came from trying to build something and getting stuck. I like problems with hard rules: timetables, attendance, maintenance windows, the kind where a small mistake shows up straight away.",
+      "Most of my code is Python, with C++ for the parts that need it, React and Tailwind for interfaces, and Figma before any of that. Outside of that I read about space, Greek and Egyptian myth, play story heavy games and follow football."
+    ],
+    "availability": "Open to internships",
+    "contactLabel": "Email",
+    "contactValue": "choudharyjatin.3110@gmail.com",
+    "links": [
+      ["GitHub", "https://github.com/JatinChoudhary-07"],
+      ["LinkedIn", "https://www.linkedin.com/in/jatin-choudhary-390336378"]
+    ],
+    "scope": ["Backend", "Algorithms", "Interfaces", "Railways"],
+    "blocks": [
+      ["Stack", ["Python", "C++", "React", "FastAPI", "OR Tools", "Figma"]],
+      ["Experience", ["College Coding Club", "Xenon Media India"]]
+    ]
+  },
+  "projects": [
+    {
+      "slot": "btq",
+      "title": "KrayaSetu",
+      "kind": "Railway scheduling",
+      "headline": "Maintenance blocks bundled into fewer closures.",
+      "desc": "Maintenance jobs often need the same stretch of track at the same time. KrayaSetu groups compatible blocks into one closure and schedules them, with a React and DHTMLX Gantt dashboard over a FastAPI backend and an OR Tools CP SAT solver.",
+      "role": "Solver, ML modules and dashboard",
+      "tags": ["React", "TypeScript", "FastAPI", "OR Tools"],
+      "captions": ["Gantt dashboard", "Block plan"],
+      "url": "https://kraya-setu-ai.vercel.app/login"
+    },
+    {
+      "slot": "shield-tower",
+      "title": "CORE",
+      "kind": "Campus platform",
+      "headline": "One campus, three role based views of the same data.",
+      "desc": "A campus platform where students, faculty and administrators each get a different view of the same data, built as a static front end on Firebase Auth and Firestore with role based screens and grievance tracking.",
+      "role": "Front end and Firestore rules",
+      "tags": ["HTML", "JavaScript", "Firebase Auth", "Firestore"],
+      "captions": ["Node login", "Action Center"],
+      "url": "https://aegis-protocol-bd795.web.app/"
+    },
+    {
+      "slot": "bynar",
+      "title": "75Sync",
+      "kind": "Attendance",
+      "headline": "How many lectures can you still miss before 75 percent?",
+      "desc": "An attendance tracker built around a real B.Tech timetable. It syncs through Firestore, works out how many lectures you can still miss, ignores holidays and cancelled classes, and installs like an app through a service worker.",
+      "role": "Creator",
+      "tags": ["JavaScript", "Firebase", "PWA"],
+      "captions": ["Today view", "Subject matrix"],
+      "url": "https://jatinchoudhary-07.github.io/75Sync-Attendance-Manager-for-college-students"
+    },
+    {
+      "slot": "map",
+      "title": "Galactic Civilization Dashboard",
+      "kind": "Data visualisation",
+      "headline": "Streamlit dashboards for invented civilisations.",
+      "desc": "A Streamlit dashboard for invented civilisations, which started as an excuse to practise data work. Pandas holds the numbers, Plotly draws the comparisons and ReportLab writes the PDF briefing.",
+      "role": "Creator",
+      "tags": ["Python", "Streamlit", "Pandas", "Plotly"],
+      "captions": ["Overview", "Rankings"],
+      "url": "https://galactic-civilization-dashboard-bw3w5rjzfhanw896jfmvwm.streamlit.app/"
+    }
+  ]
+}
