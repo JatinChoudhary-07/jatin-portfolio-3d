@@ -131,6 +131,14 @@ html = html.replace(/<div style="position:fixed;left:50%;bottom:4px;.*?PRIVATE S
 fs.writeFileSync(path.join(ROOT, "index.html"), html);
 console.log("updated index.html");
 
+// GitHub Pages serves unknown paths (deep links such as /work/btq) from 404.html, and the site lives
+// under /jatin-portfolio-3d/, so that copy carries a <base> for its relative asset URLs.
+fs.writeFileSync(
+  path.join(ROOT, "404.html"),
+  html.replace("<head>", '<head>\n    <base href="/jatin-portfolio-3d/">'),
+);
+console.log("updated 404.html");
+
 // 4. Update favicon.svg & projects/Bynar logo.svg
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 88 88"><title>${cfg.identity.domain}</title><style>path{fill:#0c0b0d}@media (prefers-color-scheme:dark){path{fill:#d8d1cc}}</style><path d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path d="M52 62H84V74H52Z"/></svg>\n`;
 const bynarLogoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 80" width="88" height="80"><path fill="#fff" d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path fill="#fff" d="M52 62H84V74H52Z"/></svg>\n`;
@@ -139,7 +147,8 @@ fs.writeFileSync(path.join(ROOT, "projects/Bynar logo.svg"), bynarLogoSvg);
 console.log("updated favicon.svg & projects/Bynar logo.svg");
 
 // 5. Update sitemap.xml & robots.txt
-const origin = `https://${cfg.identity.domain}`;
+// GitHub Pages serves this repo from a subpath, so the canonical origin carries it.
+const origin = cfg.identity.siteUrl || `https://${cfg.identity.domain}`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${origin}/</loc></url>
