@@ -109,13 +109,19 @@ const aboutObj = {
 };
 
 aboutJs = replaceBalanced(aboutJs, "var h={", JSON.stringify(aboutObj));
-const label = cfg.about.contactLabel || "Email";
-aboutJs = aboutJs
-  .replace(/(?:`GitHub`|"GitHub"|`Email`|"Email")/g, JSON.stringify(label))
-  .replace(/(?:`GITHUB`|"GITHUB"|`EMAIL`|"EMAIL")/g, JSON.stringify(label.toUpperCase()));
 
 fs.writeFileSync(aboutJsPath, aboutJs);
 console.log("updated", path.basename(aboutJsPath));
+
+// 2b. Emit the extended profile data used by assets/profile.js (experience,
+// education, skills, research, awards, design work, interests, profiles).
+if (cfg.profile) {
+  const profileData =
+    "// Generated from portfolio.config.json by scripts/apply-config.mjs.\n" +
+    `export default ${JSON.stringify(cfg.profile, null, 2)};\n`;
+  fs.writeFileSync(path.join(ROOT, "assets", "profile-data.js"), profileData);
+  console.log("updated assets/profile-data.js");
+}
 
 // 3. Update index.html
 let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");

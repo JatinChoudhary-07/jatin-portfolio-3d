@@ -1,0 +1,652 @@
+/* Extended profile sections for the About page.
+   Loaded after assets/index-*.css so it can borrow the template's tokens. */
+
+#pf-sections {
+  grid-column: 5 / span 8;
+  display: block;
+  margin-top: 12vh;
+  padding-bottom: 6vh;
+}
+
+@media (max-width: 767px) {
+  #pf-sections {
+    grid-column: 1 / -1;
+    margin-top: 8vh;
+  }
+}
+
+.pf {
+  --pf-line: rgb(232 236 239 / 0.14);
+  --pf-line-strong: rgb(232 236 239 / 0.32);
+  --pf-ink: var(--color-ink, #e8ecef);
+  --pf-ink-2: var(--color-ink-2, #aaaeb1);
+  --pf-ink-3: var(--color-ink-3, #7a7d80);
+  --pf-accent: var(--brand-accent, var(--color-accent, #e8ecef));
+  font-family: var(--font-body, "Space Grotesk", sans-serif);
+}
+
+/* Jump nav ------------------------------------------------------------------ */
+
+.pf-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  padding-bottom: 28px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--pf-line);
+}
+
+.pf-jump a {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.pf-jump a:hover,
+.pf-jump a:focus-visible {
+  color: var(--pf-ink);
+}
+
+/* Section shell ------------------------------------------------------------- */
+
+.pf-sec {
+  padding: 64px 0 56px;
+  border-bottom: 1px solid var(--pf-line);
+  scroll-margin-top: 96px;
+}
+
+.pf-sec:last-child {
+  border-bottom: 0;
+}
+
+.pf-eyebrow {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+.pf-h2 {
+  margin: 14px 0 0;
+  font-family: var(--font-display, "PP Supply Sans Ultralight", sans-serif);
+  font-weight: var(--font-weight-extralight, 300);
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--pf-ink);
+  text-wrap: balance;
+}
+
+.pf-lede {
+  max-width: 34rem;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pf-ink-2);
+}
+
+/* Facts band ---------------------------------------------------------------- */
+
+.pf-facts {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  padding: 28px 0 32px;
+}
+
+.pf-facts img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border: 1px solid var(--pf-line);
+  flex: none;
+}
+
+.pf-facts dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  flex: 1;
+}
+
+.pf-facts dt {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+.pf-facts dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--pf-ink);
+}
+
+@media (max-width: 767px) {
+  .pf-facts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .pf-facts dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* Rows: experience, education, research ------------------------------------- */
+
+.pf-rows {
+  display: grid;
+  gap: 4px;
+  margin-top: 32px;
+}
+
+.pf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 156px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid rgb(232 236 239 / 0.07);
+}
+
+.pf-row:first-child {
+  border-top: 0;
+}
+
+.pf-when {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 12px;
+}
+
+.pf-period {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--pf-ink-3);
+}
+
+.pf-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+.pf-main {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pf-h3 {
+  margin: 0;
+  font-family: var(--font-body, "Space Grotesk", sans-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--pf-ink);
+}
+
+.pf-org {
+  margin: 0;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-ink-2);
+}
+
+.pf-body {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--pf-ink-2);
+}
+
+.pf-points {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 36rem;
+}
+
+.pf-points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--pf-ink-2);
+}
+
+.pf-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.66em;
+  width: 6px;
+  height: 1px;
+  background: var(--pf-ink-3);
+}
+
+@media (max-width: 767px) {
+  .pf-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 0;
+  }
+
+  .pf-when {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+/* Tags ---------------------------------------------------------------------- */
+
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-tags li {
+  border: 1px solid rgb(232 236 239 / 0.2);
+  padding: 3px 8px;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-ink-2);
+}
+
+/* Skills -------------------------------------------------------------------- */
+
+.pf-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 26px 28px;
+  margin-top: 34px;
+}
+
+.pf-skill dt {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+.pf-skill dd {
+  margin: 10px 0 0;
+}
+
+/* Link rows: projects, profiles --------------------------------------------- */
+
+.pf-list {
+  display: grid;
+  margin-top: 30px;
+  border-top: 1px solid var(--pf-line);
+}
+
+.pf-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgb(232 236 239 / 0.09);
+  text-decoration: none;
+  color: inherit;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.pf-link:hover,
+.pf-link:focus-visible {
+  border-color: var(--pf-line-strong);
+}
+
+.pf-link b {
+  font-family: var(--font-body, "Space Grotesk", sans-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--pf-ink);
+}
+
+.pf-link em {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+.pf-link em {
+  grid-column: 1 / -1;
+}
+
+.pf-link span {
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+  white-space: nowrap;
+}
+
+.pf-link:hover span {
+  color: var(--pf-accent);
+}
+
+/* Research ------------------------------------------------------------------ */
+
+.pf-paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: 32px;
+  align-items: start;
+  margin-top: 30px;
+}
+
+.pf-paper figure {
+  margin: 0;
+  border: 1px solid var(--pf-line);
+  background: rgb(232 236 239 / 0.03);
+  padding: 8px;
+}
+
+.pf-paper figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pf-paper figure figcaption {
+  margin-top: 8px;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+.pf-sub {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--pf-ink);
+}
+
+.pf-authors {
+  margin: 14px 0 0;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--pf-ink-3);
+}
+
+@media (max-width: 767px) {
+  .pf-paper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Award and certificate rows ------------------------------------------------ */
+
+.pf-awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.pf-award {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  border: 1px solid var(--pf-line);
+  background: rgb(232 236 239 / 0.02);
+}
+
+.pf-award img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: saturate(0.85);
+  transition: filter 240ms ease;
+}
+
+.pf-award:hover img {
+  filter: saturate(1);
+}
+
+.pf-award div {
+  display: grid;
+  gap: 4px;
+  padding: 0 12px 14px;
+}
+
+.pf-award b {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--pf-ink);
+}
+
+.pf-award p {
+  margin: 0;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+/* Design work --------------------------------------------------------------- */
+
+.pf-ui {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 34px;
+}
+
+.pf-ui article {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  border-top: 1px solid var(--pf-line);
+  padding-top: 14px;
+}
+
+.pf-ui img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: rgb(232 236 239 / 0.04);
+  transition: opacity 240ms ease;
+}
+
+.pf-ui a:hover img {
+  opacity: 0.85;
+}
+
+.pf-ui article:first-child {
+  grid-column: 1 / -1;
+}
+
+.pf-ui article:first-child img {
+  aspect-ratio: 16 / 9;
+}
+
+.pf-wall {
+  margin: 30px 0 0;
+  column-count: 3;
+  column-gap: 16px;
+}
+
+.pf-wall figure {
+  margin: 0 0 16px;
+  break-inside: avoid;
+  border: 1px solid rgb(232 236 239 / 0.1);
+  background: rgb(232 236 239 / 0.02);
+}
+
+.pf-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pf-wall figcaption {
+  padding: 7px 9px 9px;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-ink-3);
+}
+
+@media (max-width: 1023px) {
+  .pf-wall {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .pf-ui {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .pf-wall {
+    column-count: 2;
+    column-gap: 10px;
+  }
+}
+
+/* Beyond the code ----------------------------------------------------------- */
+
+.pf-beyond {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.pf-beyond article {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.pf-beyond img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--pf-line);
+}
+
+.pf-beyond h3 {
+  margin: 0;
+  font-family: var(--font-body, "Space Grotesk", sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--pf-ink);
+}
+
+.pf-beyond p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--pf-ink-2);
+}
+
+@media (max-width: 767px) {
+  .pf-beyond {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Contact band -------------------------------------------------------------- */
+
+.pf-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+}
+
+.pf-contact a.pf-mail {
+  font-family: var(--font-display, "PP Supply Sans Ultralight", sans-serif);
+  font-weight: var(--font-weight-extralight, 300);
+  font-size: clamp(20px, 2.4vw, 30px);
+  letter-spacing: -0.02em;
+  color: var(--pf-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(232 236 239 / 0.25);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 180ms ease;
+}
+
+.pf-contact a.pf-mail:hover {
+  text-decoration-color: var(--pf-ink);
+}
+
+.pf-contact .pf-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pf-contact .pf-actions a {
+  border: 1px solid rgb(232 236 239 / 0.2);
+  padding: 6px 10px;
+  font-family: var(--font-readout, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-ink-2);
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.pf-contact .pf-actions a:hover {
+  border-color: rgb(232 236 239 / 0.5);
+  color: var(--pf-ink);
+}
+
+@media (max-width: 767px) {
+  .pf-contact {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
